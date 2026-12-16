@@ -245,6 +245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe74879b60bae948854b7260db0607a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirtSurface
+  resolution: {x: 512, y: 512}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
