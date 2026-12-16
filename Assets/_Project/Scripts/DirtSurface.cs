@@ -10,9 +10,10 @@ public class DirtSurface : MonoBehaviour
     static readonly int BrushSoftnessID = Shader.PropertyToID("_BrushSoftness");
 
     [SerializeField] Vector2Int resolution = new Vector2Int(512,512);
-    [SerializeField] float brushSoftness = 0.5f;
-    static readonly float brushRadiusMin = 0.001f;
-    static readonly float brushSoftnessMin = 0.01f;
+    [SerializeField]
+    [Range(0.01f, 1f)] 
+    float brushSoftness = 0.5f; 
+    const float brushRadiusMin = 0.001f;
     RenderTexture current, next;
     Renderer targetRenderer;
     Material mat;
@@ -20,6 +21,8 @@ public class DirtSurface : MonoBehaviour
     
     private void Awake()
     {
+        if(brushMat == null) { Debug.LogError("Brush Material is not assigned"); }
+
         current = new RenderTexture(resolution.x, resolution.y, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
         next = new RenderTexture(resolution.x, resolution.y, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
         targetRenderer = GetComponent<Renderer>();
@@ -36,7 +39,7 @@ public class DirtSurface : MonoBehaviour
     {
         if(brushMat == null) { return; }
 
-        brushSoftness = Mathf.Max(brushSoftnessMin, brushSoftness);
+        brushRadius = Mathf.Max(brushRadius, brushRadiusMin);
         brushMat.SetVector(BrushUVID, brushUV);
         brushMat.SetFloat(BrushRadiusID, brushRadius);
         brushMat.SetFloat(BrushStrengthID, brushStrength);

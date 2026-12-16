@@ -375,7 +375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirtSurface
   resolution: {x: 512, y: 512}
-  brushSoftness: 0.01
+  brushSoftness: 0.5
   brushMat: {fileID: 2100000, guid: c017c94a74ec0bd4f89295b3f7715516, type: 2}
 --- !u!1 &330585543
 GameObject:
