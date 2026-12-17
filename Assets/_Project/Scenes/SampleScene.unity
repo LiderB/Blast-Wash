@@ -152,7 +152,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirtSurface
   resolution: {x: 512, y: 512}
-  brushSoftness: 0.5
   brushMat: {fileID: 2100000, guid: c017c94a74ec0bd4f89295b3f7715516, type: 2}
 --- !u!64 &9218099
 MeshCollider:
@@ -375,7 +374,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirtSurface
   resolution: {x: 512, y: 512}
-  brushSoftness: 0.5
   brushMat: {fileID: 2100000, guid: c017c94a74ec0bd4f89295b3f7715516, type: 2}
 --- !u!1 &330585543
 GameObject:
@@ -464,7 +462,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.25, y: 0, z: -1}
+  m_LocalPosition: {x: 0.1, y: 0, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -777,7 +775,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hose
   radius: 0.05
-  strengthPS: 2
+  strengthPS: 10
+  strengthPerUV: 0.3
+  brushSoftness: 0.01
   washAim: {fileID: 1848270380}
 --- !u!1 &2069651326
 GameObject:

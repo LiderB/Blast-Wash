@@ -4,21 +4,27 @@ using UnityEngine;
 public class DirtSurface : MonoBehaviour
 {
     static readonly int MaskID = Shader.PropertyToID("_Mask");
-    static readonly int BrushUVID = Shader.PropertyToID("_BrushUV");
+    static readonly int BrushStartID = Shader.PropertyToID("_BrushStart");
+    static readonly int BrushEndID = Shader.PropertyToID("_BrushEnd");
     static readonly int BrushRadiusID = Shader.PropertyToID("_BrushRadius");
     static readonly int BrushStrengthID = Shader.PropertyToID("_BrushStrength");
     static readonly int BrushSoftnessID = Shader.PropertyToID("_BrushSoftness");
+    static readonly int BrushDistanceStrengthID = Shader.PropertyToID("_BrushDistanceStrength");
+
 
     [SerializeField] Vector2Int resolution = new Vector2Int(512,512);
     [SerializeField]
-    [Range(0.01f, 1f)] 
-    float brushSoftness = 0.5f; 
+    
     const float brushRadiusMin = 0.001f;
+    const float brushSoftnessMin = 0.01f;
     RenderTexture current, next;
     Renderer targetRenderer;
     Material mat;
     [SerializeField] Material brushMat;
-    
+
+   
+
+
     private void Awake()
     {
         if(brushMat == null) { Debug.LogError("Brush Material is not assigned"); }
@@ -35,15 +41,19 @@ public class DirtSurface : MonoBehaviour
 
     }
 
-    public void Wash(Vector2 brushUV, float brushRadius, float brushStrength)
+    public void Wash(Vector2 brushStart, Vector2 brushEnd, float brushRadius, float brushStrength, float brushSoftness, float brushDistanceStrength)
     {
         if(brushMat == null) { return; }
 
         brushRadius = Mathf.Max(brushRadius, brushRadiusMin);
-        brushMat.SetVector(BrushUVID, brushUV);
+        brushSoftness = Mathf.Max(brushSoftness, brushSoftnessMin);
+
+        brushMat.SetVector(BrushStartID, brushStart);
+        brushMat.SetVector(BrushEndID, brushEnd);
         brushMat.SetFloat(BrushRadiusID, brushRadius);
         brushMat.SetFloat(BrushStrengthID, brushStrength);
         brushMat.SetFloat(BrushSoftnessID, brushSoftness);
+        brushMat.SetFloat(BrushDistanceStrengthID, brushDistanceStrength);
 
         Graphics.Blit(current, next, brushMat);
         (current, next) = (next, current);
