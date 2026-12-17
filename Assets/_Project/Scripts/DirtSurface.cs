@@ -13,7 +13,6 @@ public class DirtSurface : MonoBehaviour
 
 
     [SerializeField] Vector2Int resolution = new Vector2Int(512,512);
-    [SerializeField]
     
     const float brushRadiusMin = 0.001f;
     const float brushSoftnessMin = 0.01f;
@@ -22,15 +21,15 @@ public class DirtSurface : MonoBehaviour
     Material mat;
     [SerializeField] Material brushMat;
 
-   
 
 
     private void Awake()
     {
         if(brushMat == null) { Debug.LogError("Brush Material is not assigned"); }
 
-        current = new RenderTexture(resolution.x, resolution.y, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
-        next = new RenderTexture(resolution.x, resolution.y, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
+        current = SetupRenderTexture();
+        next = SetupRenderTexture();
+       
         targetRenderer = GetComponent<Renderer>();
         mat = targetRenderer.material;
        
@@ -78,5 +77,19 @@ public class DirtSurface : MonoBehaviour
             Destroy(mat);
         }
         
+    }
+
+    RenderTexture SetupRenderTexture()
+    {
+        RenderTexture texture = new RenderTexture(resolution.x, resolution.y, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
+        texture.useMipMap = true;
+        texture.autoGenerateMips = false;
+        return texture;
+    }
+
+    public Texture PrepareMaskForReadback()
+    {
+        current.GenerateMips();
+        return current;
     }
 }

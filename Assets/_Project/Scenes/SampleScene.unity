@@ -260,6 +260,7 @@ GameObject:
   - component: {fileID: 60555040}
   - component: {fileID: 60555039}
   - component: {fileID: 60555043}
+  - component: {fileID: 60555044}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -375,6 +376,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DirtSurface
   resolution: {x: 512, y: 512}
   brushMat: {fileID: 2100000, guid: c017c94a74ec0bd4f89295b3f7715516, type: 2}
+--- !u!114 &60555044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60555038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a918acfece5974288fffdc829652bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CleanlinessTracker
+  measureInterval: 0.25
+  completionThreshold: 0.98
+  debugCleanliness: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,6 +717,7 @@ GameObject:
   - component: {fileID: 1848270381}
   - component: {fileID: 1848270380}
   - component: {fileID: 1848270383}
+  - component: {fileID: 1848270384}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -776,9 +793,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hose
   radius: 0.05
   strengthPS: 10
-  strengthPerUV: 0.3
+  strengthPerUV: 1.06
   brushSoftness: 0.01
   washAim: {fileID: 1848270380}
+--- !u!114 &1848270384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848270378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a274c5031683cb4da6e04e8a232c712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestCleanliness
+  cleanlinessTracker: {fileID: 60555044}
 --- !u!1 &2069651326
 GameObject:
   m_ObjectHideFlags: 0
