@@ -77,6 +77,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _USEUV1: 0
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
