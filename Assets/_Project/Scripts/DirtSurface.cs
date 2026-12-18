@@ -13,7 +13,9 @@ public class DirtSurface : MonoBehaviour
 
 
     [SerializeField] Vector2Int resolution = new Vector2Int(512,512);
-    
+    const string KEYWORD_NAME = "_USEUV1";
+    bool usesUV1;
+
     const float brushRadiusMin = 0.001f;
     const float brushSoftnessMin = 0.01f;
     RenderTexture current, next;
@@ -26,13 +28,16 @@ public class DirtSurface : MonoBehaviour
     private void Awake()
     {
         if(brushMat == null) { Debug.LogError("Brush Material is not assigned"); }
+        
 
         current = SetupRenderTexture();
         next = SetupRenderTexture();
        
         targetRenderer = GetComponent<Renderer>();
         mat = targetRenderer.material;
-       
+        usesUV1 = mat.IsKeywordEnabled(KEYWORD_NAME);
+
+
         Graphics.Blit(Texture2D.whiteTexture, current);
         mat.SetTexture(MaskID, current);
         
@@ -92,4 +97,10 @@ public class DirtSurface : MonoBehaviour
         current.GenerateMips();
         return current;
     }
+
+    public Vector2 GetMaskUV(RaycastHit hit)
+    {
+        return usesUV1 ? hit.textureCoord2 : hit.textureCoord; 
+    }
+
 }

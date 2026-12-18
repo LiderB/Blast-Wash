@@ -42,7 +42,7 @@ public class Hose : MonoBehaviour
             didPreviousHit = false;
             return; 
         }
-        Vector2 currentUV = washAim.HitInfo.textureCoord2;
+        Vector2 currentUV = washAim.TargetDirtSurface.GetMaskUV(washAim.HitInfo);
 
         Vector2 startUV = (didPreviousHit && (previousSurface == washAim.TargetDirtSurface)) ? previousUV : currentUV;
 
