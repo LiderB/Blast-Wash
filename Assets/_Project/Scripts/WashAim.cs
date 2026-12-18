@@ -3,7 +3,6 @@ using UnityEngine;
 [DefaultExecutionOrder(-1)]
 public class WashAim : MonoBehaviour
 {
-    [SerializeField] PointerInput pointerInput;
     Camera mainCam;
     public bool IsTargetHit { get; private set; }
     public RaycastHit HitInfo { get; private set; }
@@ -25,8 +24,8 @@ public class WashAim : MonoBehaviour
         HitInfo = default;
         TargetDirtSurface = default;
 
-        if (!pointerInput.IsDown) { return; }
-        Ray ray = mainCam.ScreenPointToRay(pointerInput.PointerPosition);
+        if (!PointerInput.IsDown) { return; }
+        Ray ray = mainCam.ScreenPointToRay(PointerInput.PointerPosition);
         bool hit = Physics.Raycast(ray, out RaycastHit hitInfo, mainCam.farClipPlane);
         if (!hit) { return; }
         bool hasDirtSurface = hitInfo.collider.TryGetComponent<DirtSurface>(out DirtSurface dirtSurface);
