@@ -30,8 +30,8 @@ public class Hose : MonoBehaviour
     Vector3 previousPoint;
     DirtSurface previousSurface;
     bool didPreviousHit;
-
-    public bool IsSpraying => PointerInput.IsDown && !waterTank.IsEmpty;
+    public bool IsSpraying => enabled && PointerInput.IsDown && !waterTank.IsEmpty;
+    
 
     private void Update()
     {

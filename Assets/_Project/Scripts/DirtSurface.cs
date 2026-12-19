@@ -30,6 +30,7 @@ public class DirtSurface : MonoBehaviour
     Material mat;
     [SerializeField] Material brushMat;
 
+    public float AreaWeight => 1f / (SafeUVPerMeter * SafeUVPerMeter);
     float SafeUVPerMeter => Mathf.Max(uvPerMeter, uvPerMeterMin);
 
     private void Awake()
