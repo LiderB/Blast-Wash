@@ -7,6 +7,7 @@ public class WashAim : MonoBehaviour
     public bool IsTargetHit { get; private set; }
     public RaycastHit HitInfo { get; private set; }
     public DirtSurface TargetDirtSurface { get; private set; }
+    public Ray AimRay { get; private set; }
     private void Start()
     {
         // Probably wont change the cam. If changed, this will not work
@@ -18,23 +19,24 @@ public class WashAim : MonoBehaviour
         TakeAim();
     }
 
+    
+
     private void TakeAim()
     {
         IsTargetHit = false;
         HitInfo = default;
-        TargetDirtSurface = default;
+        TargetDirtSurface = null;
 
+        AimRay = mainCam.ScreenPointToRay(PointerInput.PointerPosition);
         if (!PointerInput.IsDown) { return; }
-        Ray ray = mainCam.ScreenPointToRay(PointerInput.PointerPosition);
-        bool hit = Physics.Raycast(ray, out RaycastHit hitInfo, mainCam.farClipPlane);
+
+        bool hit = Physics.Raycast(AimRay, out RaycastHit hitInfo, mainCam.farClipPlane);
         if (!hit) { return; }
-        bool hasDirtSurface = hitInfo.collider.TryGetComponent<DirtSurface>(out DirtSurface dirtSurface);
+        bool hasDirtSurface = hitInfo.collider.TryGetComponent(out DirtSurface dirtSurface);
         if (!hasDirtSurface) { return; }
 
         TargetDirtSurface = dirtSurface;
         IsTargetHit = true;
         HitInfo = hitInfo;
-        
-        
     }
 } 
