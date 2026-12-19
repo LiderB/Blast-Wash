@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef9e1b593300d2a4f9efb3765593b642, type: 3}
   m_Name: Level01
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  objectPrefab: {fileID: 0}
+  objectPrefab: {fileID: 899221296561785858, guid: 0e16b5fdbebdef5479930e511a205780, type: 3}
   waterCapacity: 10
   twoStarWater: 0.2
   threeStarWater: 0.4

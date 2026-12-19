@@ -8,6 +8,7 @@ public class WaterTank : MonoBehaviour
     public float CurrentWaterAmount => currentWaterAmount;
     public event Action Emptied;
     public bool IsEmpty => currentWaterAmount <= 0;
+    public float MaxCapacity => maxTankCapacity;
 
     private void Awake()
     {
@@ -34,6 +35,12 @@ public class WaterTank : MonoBehaviour
         Debug.Log("TANK EMPTIED");
     }
 
+    
 
+    public void Fill(float capacity)
+    {
+        maxTankCapacity = Mathf.Max(capacity, 0f);
+        currentWaterAmount = maxTankCapacity;
+    }
 
 }
