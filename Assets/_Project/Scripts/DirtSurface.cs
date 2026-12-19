@@ -10,6 +10,7 @@ public class DirtSurface : MonoBehaviour
     static readonly int BrushStrengthID = Shader.PropertyToID("_BrushStrength");
     static readonly int BrushSoftnessID = Shader.PropertyToID("_BrushSoftness");
     static readonly int BrushDistanceStrengthID = Shader.PropertyToID("_BrushDistanceStrength");
+    static readonly int DirtTilingID = Shader.PropertyToID("_DirtTiling");
 
     [SerializeField] Vector2Int resolution = new Vector2Int(512, 512);
     [Tooltip("How many UV units one meter covers on this surface. Quad: 1.")]
@@ -25,6 +26,8 @@ public class DirtSurface : MonoBehaviour
     Material mat;
     [SerializeField] Material brushMat;
 
+    float SafeUVPerMeter => Mathf.Max(uvPerMeter, uvPerMeterMin);
+
     private void Awake()
     {
         if (brushMat == null) { Debug.LogError("Brush Material is not assigned"); }
@@ -35,6 +38,11 @@ public class DirtSurface : MonoBehaviour
         targetRenderer = GetComponent<Renderer>();
         mat = targetRenderer.material;
         usesUV1 = mat.IsKeywordEnabled(KEYWORD_NAME);
+        if(mat.HasProperty(DirtTilingID))
+        {
+            Vector4 tilingPerMeter = mat.GetVector(DirtTilingID);
+            mat.SetVector(DirtTilingID, tilingPerMeter / SafeUVPerMeter);
+        }
 
         Graphics.Blit(Texture2D.whiteTexture, current);
         mat.SetTexture(MaskID, current);
@@ -44,7 +52,7 @@ public class DirtSurface : MonoBehaviour
     {
         if (brushMat == null) { return; }
 
-        float safeUVPerMeter = Mathf.Max(uvPerMeter, uvPerMeterMin);                      // NEW
+        float safeUVPerMeter = SafeUVPerMeter;              
         float brushRadius = Mathf.Max(radiusMeters * safeUVPerMeter, brushRadiusMin);    // CHANGED
         float brushDistanceStrength = strengthPerMeter / safeUVPerMeter;                  // NEW
         brushSoftness = Mathf.Max(brushSoftness, brushSoftnessMin);
