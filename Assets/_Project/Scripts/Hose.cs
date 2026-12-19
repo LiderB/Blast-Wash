@@ -13,6 +13,7 @@ public class Hose : MonoBehaviour
     [SerializeField] WaterTank waterTank;
 
     Vector2 previousUV;
+    Vector3 previousPoint;
     DirtSurface previousSurface;
     bool didPreviousHit;
 
@@ -40,13 +41,18 @@ public class Hose : MonoBehaviour
 
         DirtSurface surface = washAim.TargetDirtSurface;
         Vector2 currentUV = surface.GetMaskUV(washAim.HitInfo);
-        Vector2 startUV = (didPreviousHit && previousSurface == surface) ? previousUV : currentUV;
+        Vector3 currentPoint = washAim.HitInfo.point;
+        bool canConnect = didPreviousHit
+            && previousSurface == surface
+            && surface.IsStrokeContinuous(previousUV, previousPoint, currentUV, currentPoint);
+        Vector2 startUV = canConnect ? previousUV : currentUV;
 
         float strengthAmount = strengthPS * Time.deltaTime;
-        surface.Wash(startUV, currentUV, radiusMeters, strengthAmount, brushSoftness, strengthPerMeter); // CHANGED
+        surface.Wash(startUV, currentUV, radiusMeters, strengthAmount, brushSoftness, strengthPerMeter);
 
         didPreviousHit = true;
         previousSurface = surface;
         previousUV = currentUV;
+        previousPoint = currentPoint;
     }
 }

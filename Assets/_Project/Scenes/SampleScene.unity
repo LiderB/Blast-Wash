@@ -1217,11 +1217,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e752ba305fb9fa9468dd7e8658e25ed9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hose
-  radiusMeters: 0.15
-  strengthPS: 10
-  strengthPerMeter: 10
+  radiusMeters: 0.1
+  strengthPS: 1
+  strengthPerMeter: 3
   waterUsePerSecond: 1
-  brushSoftness: 0.01
+  brushSoftness: 1
   washAim: {fileID: 1848270380}
   waterTank: {fileID: 1848270385}
 --- !u!114 &1848270384

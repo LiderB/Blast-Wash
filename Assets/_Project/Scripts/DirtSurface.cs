@@ -21,6 +21,10 @@ public class DirtSurface : MonoBehaviour
     const float brushRadiusMin = 0.001f;
     const float brushSoftnessMin = 0.01f;
     const float uvPerMeterMin = 0.0001f; // NEW
+
+    const float strokeJumpRatio = 3f;
+    const float strokeJumpSlackMeters = 0.01f;
+
     RenderTexture current, next;
     Renderer targetRenderer;
     Material mat;
@@ -104,5 +108,12 @@ public class DirtSurface : MonoBehaviour
     public Vector2 GetMaskUV(RaycastHit hit)
     {
         return usesUV1 ? hit.textureCoord2 : hit.textureCoord;
+    }
+
+    public bool IsStrokeContinuous(Vector2 previousUV, Vector3 previousPoint, Vector2 currentUV, Vector3 currentPoint)
+    {
+        float worldDistance = Vector3.Distance(previousPoint, currentPoint);
+        float maxUVDistance = (worldDistance * strokeJumpRatio + strokeJumpSlackMeters) * SafeUVPerMeter;
+        return Vector2.Distance(previousUV, currentUV) <= maxUVDistance;
     }
 }
