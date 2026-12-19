@@ -1,16 +1,30 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Hose : MonoBehaviour
 {
-    [SerializeField] float radiusMeters = 0.15f;      // CHANGED (was radius, UV units)
+    struct WashCommand
+    {
+        public float executeAt;
+        public DirtSurface surface;
+        public Vector2 startUV;
+        public Vector2 endUV;
+        public float strength;
+    }
+
+    [SerializeField] float radiusMeters = 0.15f;
     [SerializeField] float strengthPS = 2f;
-    [SerializeField] float strengthPerMeter = 10f;    // CHANGED (was strengthPerUV)
+    [SerializeField] float strengthPerMeter = 10f;
     [SerializeField] float waterUsePerSecond = 1f;
     [Range(0.01f, 1f)]
     [SerializeField]
     float brushSoftness = 0.5f;
+    [Tooltip("Seconds for the water to travel from the nozzle to the target.")]
+    [SerializeField] float washDelay = 0.15f;
     [SerializeField] WashAim washAim;
     [SerializeField] WaterTank waterTank;
+
+    readonly Queue<WashCommand> washQueue = new Queue<WashCommand>();
 
     Vector2 previousUV;
     Vector3 previousPoint;
@@ -21,19 +35,26 @@ public class Hose : MonoBehaviour
 
     private void Update()
     {
-        if (!IsSpraying)
+        if (IsSpraying)
+        {
+            waterTank.UseWater(waterUsePerSecond * Time.deltaTime);
+            RecordWash();
+        }
+        else
         {
             didPreviousHit = false;
-            return;
         }
 
-        waterTank.UseWater(waterUsePerSecond * Time.deltaTime);
-        TryWash();
+        ExecuteDueWashes();
     }
 
-    
+    private void OnDisable()
+    {
+        washQueue.Clear();
+        didPreviousHit = false;
+    }
 
-    private void TryWash()
+    private void RecordWash()
     {
         if (!washAim.IsTargetHit)
         {
@@ -47,14 +68,29 @@ public class Hose : MonoBehaviour
         bool canConnect = didPreviousHit
             && previousSurface == surface
             && surface.IsStrokeContinuous(previousUV, previousPoint, currentUV, currentPoint);
-        Vector2 startUV = canConnect ? previousUV : currentUV;
 
-        float strengthAmount = strengthPS * Time.deltaTime;
-        surface.Wash(startUV, currentUV, radiusMeters, strengthAmount, brushSoftness, strengthPerMeter);
+        washQueue.Enqueue(new WashCommand
+        {
+            executeAt = Time.time + washDelay,
+            surface = surface,
+            startUV = canConnect ? previousUV : currentUV,
+            endUV = currentUV,
+            strength = strengthPS * Time.deltaTime
+        });
 
         didPreviousHit = true;
         previousSurface = surface;
         previousUV = currentUV;
         previousPoint = currentPoint;
+    }
+
+    private void ExecuteDueWashes()
+    {
+        while (washQueue.Count > 0 && washQueue.Peek().executeAt <= Time.time)
+        {
+            WashCommand command = washQueue.Dequeue();
+            if (command.surface == null) { continue; }
+            command.surface.Wash(command.startUV, command.endUV, radiusMeters, command.strength, brushSoftness, strengthPerMeter);
+        }
     }
 }
