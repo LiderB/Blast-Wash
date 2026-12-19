@@ -17,19 +17,21 @@ public class Hose : MonoBehaviour
     DirtSurface previousSurface;
     bool didPreviousHit;
 
+    public bool IsSpraying => PointerInput.IsDown && !waterTank.IsEmpty;
+
     private void Update()
     {
-        if (waterTank.IsEmpty) { return; }
+        if (!IsSpraying)
+        {
+            didPreviousHit = false;
+            return;
+        }
 
-        TrySpendWater(waterUsePerSecond * Time.deltaTime);
+        waterTank.UseWater(waterUsePerSecond * Time.deltaTime);
         TryWash();
     }
 
-    private void TrySpendWater(float amount)
-    {
-        if (!PointerInput.IsDown) { return; }
-        waterTank.UseWater(amount);
-    }
+    
 
     private void TryWash()
     {
